@@ -1,0 +1,698 @@
+﻿
+  script.js:4:}
+  script.js:5:
+  script.js:6:// ========================================
+  script.js:7:// Google Apps Script API 
+  script.js:8:// ========================================
+> script.js:9:const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxfwsvnTbewcHwfBvblpE9UoyqvBAqpzyBzieCTVQ9mevnpmtc_OJgJ9VeFG14FgrUh/exec
+";
+  script.js:10:
+  script.js:11:const STORAGE_KEYS = {
+  script.js:12:  profile: "timetable.profile",
+  script.js:13:  baseTimetables: "timetable.baseTimetables",
+  script.js:14:  classCourses: "timetable.classCourses",
+  script.js:201:      return false;
+  script.js:202:    }
+  script.js:203:
+  script.js:204:    console.log("メール認証済み",);
+  script.js:205:
+> script.js:206:    const { data, error } = await window.supabaseClient
+  script.js:207:      .from("admin_profiles")
+  script.js:208:      .select("user_id, display_name, role")
+  script.js:209:      .eq("user_id", session.user.id)
+  script.js:210:      .maybeSingle();
+  script.js:211:
+  script.js:233:  };
+  script.js:234:
+  script.js:235:  const {
+  script.js:236:    data: { session },
+  script.js:237:    error
+> script.js:238:  } = await window.supabaseClient.auth.getSession();
+  script.js:239:
+  script.js:240:  if (error) {
+  script.js:241:    console.error("認証状態取得失敗:", error);
+  script.js:242:        
+  script.js:243:    showToast(
+  script.js:255:    // ここでは自動的に管理画面へ飛ばさず、
+  script.js:256:    // 管理者アイコンを押したときに入れるようにする
+  script.js:257:    console.log("管理者として認証されています");
+  script.js:258:  }
+  script.js:259:
+> script.js:260:  window.supabaseClient.auth.onAuthStateChange(async (event, newSession) => {
+  script.js:261:    const isAdmin = await checkAdminProfile(newSession);
+  script.js:262:
+  script.js:263:    if (!newSession) {
+  script.js:264:      setView("student");
+  script.js:265:      return;
+  script.js:291:  );
+  script.js:292:  state.data.changes = readStored(
+  script.js:293:    STORAGE_KEYS.changes,
+  script.js:294:    window.TIMETABLE_CHANGES || []
+  script.js:295:  );
+> script.js:296:  // お知らせはSupabaseから取得
+> script.js:297:  const { data, error } = await window.supabaseClient
+  script.js:298:    .from("notifications")
+  script.js:299:    .select("*");
+  script.js:300:  
+  script.js:301:  if (error) {
+  script.js:302:    console.error("notifications取得失敗:", error);
+  script.js:303:  
+> script.js:304:    // Supabase取得失敗時はお知らせを空にする
+  script.js:305:    state.data.notifications = [];
+  script.js:306:  
+  script.js:307:    showToast(
+  script.js:308:      "お知らせ・変更履歴 の取得に失敗しました。",
+  script.js:309:      5000,
+  script.js:344:      // 管理者ログインアイコン
+  script.js:345:      if (targetView === "login") {
+  script.js:346:        const {
+  script.js:347:          data: { session },
+  script.js:348:          error
+> script.js:349:        } = await window.supabaseClient.auth.getSession();
+  script.js:350:
+  script.js:351:        if (error) {
+  script.js:352:          console.error("認証状態の確認失敗:", error);
+  script.js:353:          showToast(
+  script.js:354:            "認証状態の確認に失敗しました。",
+  script.js:938:  if (!select || !optionsContainer) {
+  script.js:939:    return;
+  script.js:940:  }
+  script.js:941:
+  script.js:942:  const { data, error } =
+> script.js:943:    await window.supabaseClient
+  script.js:944:      .from("admin_profiles")
+  script.js:945:      .select("user_id, display_name")
+  script.js:946:      .order("display_name", {
+  script.js:947:        ascending: true
+  script.js:948:      });
+  script.js:1330:  try {
+  script.js:1331:    // 現在のログインセッションを取得
+  script.js:1332:    const {
+  script.js:1333:      data: { session },
+  script.js:1334:      error: sessionError
+> script.js:1335:    } = await window.supabaseClient.auth.getSession();
+  script.js:1336:
+  script.js:1337:    if (sessionError) {
+  script.js:1338:      throw new Error(
+  script.js:1339:        "ログイン状態の確認に失敗しました。"
+  script.js:1340:      );
+  script.js:1345:        "ログインしてください。"
+  script.js:1346:      );
+  script.js:1347:    }
+  script.js:1348:
+  script.js:1349:    // 管理者一覧APIから取得
+> script.js:1350:    const response = await fetch(
+  script.js:1351:      "/api/admin-profile",
+  script.js:1352:      {
+  script.js:1353:        method: "GET",
+  script.js:1354:        headers: {
+  script.js:1355:          "Authorization":
+  script.js:1537:
+  script.js:1538:  try {
+  script.js:1539:    const {
+  script.js:1540:      data: { session },
+  script.js:1541:      error: sessionError
+> script.js:1542:    } = await window.supabaseClient.auth.getSession();
+  script.js:1543:
+  script.js:1544:    if (sessionError) {
+  script.js:1545:      throw new Error(
+  script.js:1546:        "ログイン状態の確認に失敗しました。"
+  script.js:1547:      );
+  script.js:1551:      throw new Error(
+  script.js:1552:        "ログインしてください。"
+  script.js:1553:      );
+  script.js:1554:    }
+  script.js:1555:
+> script.js:1556:    const response = await fetch(
+  script.js:1557:      "/api/admin-profile",
+  script.js:1558:      {
+  script.js:1559:        method: "DELETE",
+  script.js:1560:        headers: {
+  script.js:1561:          "Content-Type": "application/json",
+  script.js:1659:      </label>
+  script.js:1660:
+  script.js:1661:      <input
+  script.js:1662:        id="new-admin-user-id"
+  script.js:1663:        type="text"
+> script.js:1664:        placeholder="SupabaseのUser ID"
+  script.js:1665:        style="
+  script.js:1666:          width: 100%;
+  script.js:1667:          box-sizing: border-box;
+  script.js:1668:          padding: 10px;
+  script.js:1669:          border: 1px solid #ccc;
+  script.js:1844:        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  script.js:1845:
+  script.js:1846:      if (!uuidPattern.test(userId)) {
+  script.js:1847:        showToast(
+  script.js:1848:          "User IDの形式が正しくありません。\n" +
+> script.js:1849:          "Supabase Authに表示されるUser IDを確認してください。"
+  script.js:1850:        );
+  script.js:1851:        userIdInput.focus();
+  script.js:1852:        return;
+  script.js:1853:      }
+  script.js:1854:
+  script.js:1860:        // 現在のログインセッションを取得
+  script.js:1861:        const {
+  script.js:1862:          data: { session },
+  script.js:1863:          error: sessionError
+  script.js:1864:        } =
+> script.js:1865:          await window.supabaseClient.auth.getSession();
+  script.js:1866:
+  script.js:1867:        if (sessionError) {
+  script.js:1868:          throw new Error(
+  script.js:1869:            "ログイン状態の確認に失敗しました。"
+  script.js:1870:          );
+  script.js:1876:          );
+  script.js:1877:        }
+  script.js:1878:
+  script.js:1879:        // Cloudflare Pages Functionへ送信
+  script.js:1880:        const response =
+> script.js:1881:          await fetch(
+  script.js:1882:            "/api/admin-profile",
+  script.js:1883:            {
+  script.js:1884:              method: "POST",
+  script.js:1885:
+  script.js:1886:              headers: {
+  script.js:1956:
+  script.js:1957:  if (message) {
+  script.js:1958:    message.textContent = "Googleログイン画面を開いています……";
+  script.js:1959:  }
+  script.js:1960:
+> script.js:1961:  const { error } = await window.supabaseClient.auth.signInWithOAuth({
+  script.js:1962:    provider: "google",
+  script.js:1963:    options: {
+  script.js:1964:      redirectTo: window.location.origin
+  script.js:1965:    }
+  script.js:1966:  });
+  script.js:2117:  }
+  script.js:2118:
+  script.js:2119:  const {
+  script.js:2120:    data: { session },
+  script.js:2121:    error: sessionError
+> script.js:2122:  } = await window.supabaseClient.auth.getSession();
+  script.js:2123:
+  script.js:2124:  if (sessionError) {
+  script.js:2125:    console.error(
+  script.js:2126:      "先生時間割：認証状態の取得に失敗:",
+  script.js:2127:      sessionError
+  script.js:2164:    console.log(
+  script.js:2165:      "先生時間割：GASへ取得:",
+  script.js:2166:      cacheKey
+  script.js:2167:    );
+  script.js:2168:
+> script.js:2169:    const response = await fetch(
+  script.js:2170:      `/api/timetable?${params.toString()}`,
+  script.js:2171:      {
+  script.js:2172:        method: "GET",
+  script.js:2173:        headers: {
+  script.js:2174:          Authorization:
+  script.js:2723:  
+  script.js:2724:    const pad = value => String(value).padStart(2, "0");
+  script.js:2725:  
+  script.js:2726:    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  script.js:2727:  })();
+> script.js:2728:  // SupabaseのtargetsはJSON文字列で返る場合があるため、両形式に対応する。
+  script.js:2729:  const timetableMemos = state.data.notifications.filter(notification => {
+  script.js:2730:    if (notification.kind !== "timetable_memo") {
+  script.js:2731:      return false;
+  script.js:2732:    }
+  script.js:2733:    let targets = notification.targets;
+  script.js:3123:            Number(item.period) ===
+  script.js:3124:            Number(period)
+  script.js:3125:        );
+  script.js:3126:
+  script.js:3127:      const pendingEdit = getPendingTimetableEdit(
+> script.js:3128:        "updateTimetableChange",
+  script.js:3129:        classId,
+  script.js:3130:        day,
+  script.js:3131:        period,
+  script.js:3132:        grade
+  script.js:3133:      );
+  script.js:3370:            Number(item.period) === Number(period)
+  script.js:3371:        );
+  script.js:3372:
+  script.js:3373:      // 基本時間割。未保存の編集があれば、その値を画面に表示する。
+  script.js:3374:      const pendingBaseEdit = getPendingTimetableEdit(
+> script.js:3375:        "updateTimetableBase",
+  script.js:3376:        classId,
+  script.js:3377:        day,
+  script.js:3378:        period,
+  script.js:3379:        grade
+  script.js:3380:      );
+  script.js:3568:
+  script.js:3569:  // UUIDと先生の表示名を対応させる
+  script.js:3570:  let profiles = state.adminProfiles || [];
+  script.js:3571:
+  script.js:3572:  try {
+> script.js:3573:    const { data, error } = await window.supabaseClient
+  script.js:3574:      .from("admin_profiles")
+  script.js:3575:      .select("user_id, display_name");
+  script.js:3576:
+  script.js:3577:    if (!error && Array.isArray(data)) {
+  script.js:3578:      profiles = data;
+  script.js:3933:    action,
+  script.js:3934:    String(grade),
+  script.js:3935:    String(classId),
+  script.js:3936:    String(day),
+  script.js:3937:    String(period),
+> script.js:3938:    action === "updateTimetableChange" ? `w${Number(weekOffset) || 0}` : "base"
+  script.js:3939:
+  script.js:3940:  ].join("|");
+  script.js:3941:}
+  script.js:3942:
+  script.js:3943:function getPendingTimetableEdit(action, classId, day, period, grade) {
+  script.js:3944:  const edits = state.data.pendingTimetableEdits || {};
+  script.js:3945:  if (grade !== undefined && grade !== null) {
+> script.js:3946:    const weekOffset = action === "updateTimetableChange" ? state.adminWeekOffset : 0;
+  script.js:3947:    return edits[getTimetableEditKey(action, classId, day, period, grade, weekOffset)] || null;
+  script.js:3948:
+  script.js:3949:  }
+  script.js:3950:
+  script.js:3951:  return Object.values(edits).find(edit =>
+  script.js:4063:
+  script.js:4064:    toolbar.querySelector(".batch-edit-undo").addEventListener("click", undoPendingTimetableEdit);
+  script.js:4065:    toolbar.querySelector(".batch-edit-redo").addEventListener("click", redoPendingTimetableEdit);
+  script.js:4066:    toolbar.querySelector(".batch-edit-discard").addEventListener("click", () => {
+  script.js:4067:      const action = mode === "quick"
+> script.js:4068:        ? "updateTimetableChange"
+> script.js:4069:        : "updateTimetableBase";
+  script.js:4070:      discardPendingTimetableEdits(action);
+  script.js:4071:    });
+  script.js:4072:    toolbar.querySelector(".batch-edit-save").addEventListener("click", () => {
+  script.js:4073:      const action = mode === "quick"
+> script.js:4074:        ? "updateTimetableChange"
+> script.js:4075:        : "updateTimetableBase";
+  script.js:4076:      savePendingTimetableEdits(action);
+  script.js:4077:    });
+  script.js:4078:  }
+  script.js:4079:
+  script.js:4080:  toolbar.dataset.mode = mode;
+  script.js:4083:
+  script.js:4084:function updateBatchEditToolbar() {
+  script.js:4085:  document.querySelectorAll(".batch-edit-toolbar").forEach(toolbar => {
+  script.js:4086:    const mode = toolbar.dataset.mode;
+  script.js:4087:    const action = mode === "quick"
+> script.js:4088:      ? "updateTimetableChange"
+> script.js:4089:      : "updateTimetableBase";
+  script.js:4090:    const count = getPendingEditCount(action);
+  script.js:4091:    const countElement = toolbar.querySelector(".batch-edit-count");
+  script.js:4092:    const saveButton = toolbar.querySelector(".batch-edit-save");
+  script.js:4093:    const discardButton = toolbar.querySelector(".batch-edit-discard");
+  script.js:4094:    const undoButton = toolbar.querySelector(".batch-edit-undo");
+  script.js:4158:    if (!Array.isArray(timetable)) return;
+  script.js:4159:
+  script.js:4160:    const item = timetable.find(row => Number(row.period) === Number(edit.period));
+  script.js:4161:    if (!item) return;
+  script.js:4162:
+> script.js:4163:    if (edit.action === "updateTimetableChange") {
+  script.js:4164:      item.subject_change = edit.subjectChange;
+> script.js:4165:    } else if (edit.action === "updateTimetableBase") {
+  script.js:4166:      item.subject_base = edit.subjectBase;
+  script.js:4167:    }
+  script.js:4168:  });
+  script.js:4169:
+  script.js:4170:  const subjectMap = new Map();
+  script.js:4290:    action,
+  script.js:4291:    classItem.id,
+  script.js:4292:    day,
+  script.js:4293:    period,
+  script.js:4294:    classItem.grade,
+> script.js:4295:    action === "updateTimetableChange" ? state.adminWeekOffset : 0
+  script.js:4296:  );
+  script.js:4297:
+  script.js:4298:  if (!state.data.pendingEditUndoStack.length) {
+  script.js:4299:    state.data.pendingEditUndoStack.push(
+  script.js:4300:      cloneTimetableEditMap(state.data.pendingTimetableEdits || {})
+  script.js:4312:      classNo: String(classItem.classNo || ""),
+  script.js:4313:      course: String(classItem.course || ""),
+  script.js:4314:      classLabel: String(classItem.label || `${classItem.grade}年${classItem.classNo}組`),
+  script.js:4315:      day,
+  script.js:4316:      period: Number(period),
+> script.js:4317:      weekOffset: action === "updateTimetableChange"
+  script.js:4318:        ? state.adminWeekOffset
+  script.js:4319:        : null,
+  script.js:4320:      originalValue: normalizedOriginalValue,
+  script.js:4321:      newValue: normalizedNewValue,
+> script.js:4322:      ...(action === "updateTimetableChange"
+  script.js:4323:        ? { subjectChange: normalizedNewValue, teacherChange: "" }
+  script.js:4324:        : { subjectBase: normalizedNewValue })
+  script.js:4325:    };
+  script.js:4326:  }
+  script.js:4327:
+  script.js:4418:  const day = state.adminDay || "月";
+  script.js:4419:  const gradeData = allTimetables[String(classItem.grade)];
+  script.js:4420:  const currentBase = getCurrentCellSubject(gradeData, day, classItem.id, period, "subject_base");
+  script.js:4421:  const currentServerValue = getCurrentCellSubject(gradeData, day, classItem.id, period, "subject_change");
+  script.js:4422:  const pending = getPendingTimetableEdit(
+> script.js:4423:    "updateTimetableChange", classItem.id, day, period, classItem.grade
+  script.js:4424:  );
+  script.js:4425:  const currentValue = pending
+  script.js:4426:    ? pending.subjectChange
+  script.js:4427:    : (currentServerValue || existingChange?.subject_change || existingChange?.subject || "");
+  script.js:4428:
+  script.js:4431:    const rows = stagedTimetables[String(edit.grade)]?.timetable?.[edit.day]?.[String(edit.classId)];
+  script.js:4432:    const item = Array.isArray(rows)
+  script.js:4433:      ? rows.find(row => Number(row.period) === Number(edit.period))
+  script.js:4434:      : null;
+  script.js:4435:    if (!item) return;
+> script.js:4436:    if (edit.action === "updateTimetableChange") item.subject_change = edit.subjectChange;
+> script.js:4437:    if (edit.action === "updateTimetableBase") item.subject_base = edit.subjectBase;
+  script.js:4438:  });
+  script.js:4439:
+  script.js:4440:  const subjectChange = await showSubjectSelectionDialog(
+  script.js:4441:    allSubjects,
+  script.js:4442:    currentValue,
+  script.js:4482:    } catch (error) {
+  script.js:4483:      console.error("時間割メモの保存に失敗しました:", error);
+  script.js:4484:      showToast(`メモを保存できませんでした。\n${error.message}`, 5000, "error");
+  script.js:4485:      return;
+  script.js:4486:    }
+> script.js:4487:    showToast("メモをSupabaseに保存しました。");
+  script.js:4488:    try {
+  script.js:4489: 
+  script.js:4490:    } catch (error) {
+  script.js:4491:      console.error("メモ保存後の画面更新に失敗しました:", error);
+  script.js:4492:      showToast("メモは保存されましたが、画面の更新に失敗しました。再読み込みしてください。", 5000, "error");
+  script.js:4500:    showToast(`存在しないsubject_idです。\n\n${subjectChange}`);
+  script.js:4501:    return;
+  script.js:4502:  }
+  script.js:4503:
+  script.js:4504:  stageTimetableEdit({
+> script.js:4505:    action: "updateTimetableChange",
+  script.js:4506:    classItem,
+  script.js:4507:    day,
+  script.js:4508:    period,
+  script.js:4509:    originalValue: currentServerValue,
+  script.js:4510:    newValue: subjectChange
+  script.js:4533:  const gradeData = allTimetables[String(classItem.grade)];
+  script.js:4534:  const currentServerValue = getCurrentCellSubject(
+  script.js:4535:    gradeData, day, classItem.id, period, "subject_base"
+  script.js:4536:  );
+  script.js:4537:  const pending = getPendingTimetableEdit(
+> script.js:4538:    "updateTimetableBase", classItem.id, day, period, classItem.grade
+  script.js:4539:  );
+  script.js:4540:  const currentValue = pending ? pending.subjectBase : currentServerValue;
+  script.js:4541:
+  script.js:4542:  const stagedTimetables = cloneTimetableEditMap(allTimetables);
+  script.js:4543:  Object.values(state.data.pendingTimetableEdits || {}).forEach(edit => {
+  script.js:4544:    const rows = stagedTimetables[String(edit.grade)]?.timetable?.[edit.day]?.[String(edit.classId)];
+  script.js:4545:    const item = Array.isArray(rows)
+  script.js:4546:      ? rows.find(row => Number(row.period) === Number(edit.period))
+  script.js:4547:      : null;
+  script.js:4548:    if (!item) return;
+> script.js:4549:    if (edit.action === "updateTimetableChange") item.subject_change = edit.subjectChange;
+> script.js:4550:    if (edit.action === "updateTimetableBase") item.subject_base = edit.subjectBase;
+  script.js:4551:  });
+  script.js:4552:
+  script.js:4553:  const subjectId = await showSubjectSelectionDialog(
+  script.js:4554:    allSubjects,
+  script.js:4555:    currentValue || currentSubject || "",
+  script.js:4567:  if (subjectId === null) return;
+  script.js:4568: 
+  script.js:4569:  if (subjectId && typeof subjectId === "object" && subjectId.type === "memo") {
+  script.js:4570:    try {
+  script.js:4571:      await saveTimetableMemo(subjectId.text, classItem, day, period, "base");
+> script.js:4572:      showToast("メモをSupabaseに保存しました。");
+  script.js:4573:    } catch (error) {
+  script.js:4574:      console.error("時間割メモの保存に失敗しました:", error);
+  script.js:4575:      showToast(`メモを保存できませんでした。\n${error.message}`, 5000, "error");
+  script.js:4576:    }
+  script.js:4577:    return;
+  script.js:4583:    showToast(`存在しないsubject_idです。\n\n${subjectId}`);
+  script.js:4584:    return;
+  script.js:4585:  }
+  script.js:4586:
+  script.js:4587:  stageTimetableEdit({
+> script.js:4588:    action: "updateTimetableBase",
+  script.js:4589:    classItem,
+  script.js:4590:    day,
+  script.js:4591:    period,
+  script.js:4592:    originalValue: currentServerValue,
+  script.js:4593:    newValue: subjectId
+  script.js:4613:  }
+  script.js:4614:
+  script.js:4615:  const {
+  script.js:4616:    data: { session },
+  script.js:4617:    error: sessionError
+> script.js:4618:  } = await window.supabaseClient.auth.getSession();
+  script.js:4619:
+  script.js:4620:  if (sessionError || !session?.access_token) {
+  script.js:4621:    showToast("ログイン状態を確認できません。再ログインしてください。", 5000, "error");
+  script.js:4622:    return;
+  script.js:4623:  }
+  script.js:4624:
+> script.js:4625:  const changes = edits.map(edit => action === "updateTimetableChange"
+  script.js:4626:    ? {
+  script.js:4627:        classId: edit.classId,
+  script.js:4628:        grade: edit.grade,
+  script.js:4629:        day: edit.day,
+  script.js:4630:        period: edit.period,
+  script.js:4638:        period: edit.period,
+  script.js:4639:        subjectBase: edit.subjectBase
+  script.js:4640:      });
+  script.js:4641:
+  script.js:4642:  const saveButton = document.querySelector(
+> script.js:4643:    `.batch-edit-toolbar[data-mode="${action === "updateTimetableChange" ? "quick" : "deep"}"] .batch-edit-save`
+  script.js:4644:  );
+  script.js:4645:  if (saveButton) {
+  script.js:4646:    saveButton.disabled = true;
+  script.js:4647:    saveButton.textContent = "保存中…";
+  script.js:4648:  }
+  script.js:4649:
+  script.js:4650:  try {
+> script.js:4651:    const response = await fetch("/api/timetable-change", {
+  script.js:4652:      method: "POST",
+  script.js:4653:      headers: {
+  script.js:4654:        "Content-Type": "application/json",
+  script.js:4655:        "Authorization": `Bearer ${session.access_token}`
+  script.js:4656:      },
+  script.js:4685:        }
+  script.js:4686:      });    
+  script.js:4687:    });
+  script.js:4688:
+  script.js:4689:    const results = Array.isArray(result.results) ? result.results : [];
+> script.js:4690:    if (action === "updateTimetableChange") {
+  script.js:4691:      for (let i = 0; i < edits.length; i++) {
+  script.js:4692:        const edit = edits[i];
+  script.js:4693:        const itemResult = results[i] || {};
+  script.js:4694:        saveAdminConflicts(
+  script.js:4695:          edit.grade,
+  script.js:4771:
+  script.js:4772:async function requestNotificationApi(action, payload = {}) {
+  script.js:4773:  const {
+  script.js:4774:    data: { session },
+  script.js:4775:    error
+> script.js:4776:  } = await window.supabaseClient.auth.getSession();
+  script.js:4777:
+  script.js:4778:  if (error || !session?.access_token) {
+  script.js:4779:    throw new Error(
+  script.js:4780:      "ログイン状態を確認できません。再ログインしてください。"
+  script.js:4781:    );
+  script.js:4782:  }
+  script.js:4783:
+> script.js:4784:  const response = await fetch("/api/notifications", {
+  script.js:4785:    method: "POST",
+  script.js:4786:    headers: {
+  script.js:4787:      "Content-Type": "application/json",
+  script.js:4788:      "Authorization": `Bearer ${session.access_token}`
+  script.js:4789:    },
+  script.js:4800:
+  script.js:4801:  return result;
+  script.js:4802:  }
+  script.js:4803:
+  script.js:4804:// JSONオブジェクトのキー順を統一して文字列化する。
+> script.js:4805:// Supabaseのtargetsが同じ内容かどうかを比較するために使用する。
+  script.js:4806:function stableStringify(value) {
+  script.js:4807:  if (Array.isArray(value)) {
+  script.js:4808:    return `[${value.map(stableStringify).join(",")}]`;
+  script.js:4809:  }
+  script.js:4810:
+  script.js:4817:  }
+  script.js:4818:
+  script.js:4819:  return JSON.stringify(value);
+  script.js:4820:}
+  script.js:4821:
+> script.js:4822:// 時間割セルに紐づくメモをSupabaseのnotificationsへ保存する。
+  script.js:4823:// targetsが完全一致する古いメモは、新しいメモの保存成功後に削除する。
+  script.js:4824:async function saveTimetableMemo(memoText, classItem, day, period, scheduleType) {
+  script.js:4825:  const selectedDate = String(
+  script.js:4826:    document.getElementById("admin-selected-date-value")?.dateTime || ""
+  script.js:4827:  ).trim();
+  script.js:4944:  // 開始日と終了日の前後関係を確認
+  script.js:4945:  if (endDate < startDate) {
+  script.js:4946:    showToast("掲載終了日は掲載開始日以降の日付にしてください。");
+  script.js:4947:    return;
+  script.js:4948:  }
+> script.js:4949:  // 日付をSupabase保存用の日時に変換
+  script.js:4950:  const displayStart = `${startDate}T00:00:00+09:00`;
+  script.js:4951:  const displayEnd = `${endDate}T23:59:59+09:00`;
+  script.js:4952:
+  script.js:4953:  
+  script.js:4954:  //const courseNameMap = {
+  script.js:5022:    return;
+  script.js:5023:  }
+  script.js:5024:
+  script.js:5025:  try {
+  script.js:5026:    // ========================================
+> script.js:5027:    // Supabaseから削除
+  script.js:5028:    // ========================================
+> script.js:5029:    const { error } = await window.supabaseClient
+  script.js:5030:    
+  script.js:5031:    // 認証済み管理者用API経由で削除
+  script.js:5032:    await requestNotificationApi("delete", { id });
+  script.js:5033:
+  script.js:5034:    // ========================================
+  script.js:5480:      "生徒時間割GAS request:",
+  script.js:5481:      url
+  script.js:5482:    );
+  script.js:5483:
+  script.js:5484:    const response =
+> script.js:5485:      await fetch(url);
+  script.js:5486:
+  script.js:5487:    console.log(
+  script.js:5488:      "生徒時間割GAS status:",
+  script.js:5489:      response.status
+  script.js:5490:    );
+  script.js:5626:    (async () => {
+  script.js:5627:      try {
+  script.js:5628:        const {
+  script.js:5629:          data: { session },
+  script.js:5630:          error: sessionError
+> script.js:5631:        } = await window.supabaseClient.auth.getSession();
+  script.js:5632:
+  script.js:5633:        if (sessionError) {
+  script.js:5634:          throw new Error(
+  script.js:5635:            "ログイン情報の取得に失敗しました"
+  script.js:5636:          );
+  script.js:5641:            "ログインしていません。再ログインしてください"
+  script.js:5642:          );
+  script.js:5643:        }
+  script.js:5644:
+  script.js:5645:        const params = new URLSearchParams({
+> script.js:5646:          admin: "classMetadata"
+  script.js:5647:        });
+  script.js:5648:
+> script.js:5649:        const response = await fetch(
+  script.js:5650:          `/api/timetable?${params.toString()}`,
+  script.js:5651:          {
+  script.js:5652:            method: "GET",
+  script.js:5653:            headers: {
+  script.js:5654:              Authorization:
+  script.js:5799:
+  script.js:5800:        try {
+  script.js:5801:
+  script.js:5802:          const params =
+  script.js:5803:            new URLSearchParams({
+> script.js:5804:              admin: "quick",
+  script.js:5805:              grade: String(grade),
+  script.js:5806:              weekOffset: String(normalizedWeekOffset)
+  script.js:5807:            });
+  script.js:5808:
+  script.js:5809:          const url =
+  script.js:5816:
+  script.js:5817:          
+  script.js:5818:          const {
+  script.js:5819:            data: { session },
+  script.js:5820:            error: sessionError
+> script.js:5821:          } = await window.supabaseClient.auth.getSession();
+  script.js:5822:          
+  script.js:5823:          if (sessionError) {
+  script.js:5824:            throw new Error(
+  script.js:5825:              "ログイン情報の取得に失敗しました"
+  script.js:5826:            );
+  script.js:5830:            throw new Error(
+  script.js:5831:              "ログインしていません。再ログインしてください"
+  script.js:5832:            );
+  script.js:5833:          }
+  script.js:5834:          
+> script.js:5835:          const response = await fetch(url, {
+  script.js:5836:            method: "GET",
+  script.js:5837:            headers: {
+  script.js:5838:              Authorization: `Bearer ${session.access_token}`
+  script.js:5839:            }
+  script.js:5840:          });
+  script.js:6013:  try {
+  script.js:6014:        
+  script.js:6015:    const {
+  script.js:6016:      data: { session },
+  script.js:6017:      error: sessionError
+> script.js:6018:    } = await window.supabaseClient.auth.getSession();
+  script.js:6019:    
+  script.js:6020:    if (sessionError) {
+  script.js:6021:      throw new Error(
+  script.js:6022:        "ログイン情報の取得に失敗しました"
+  script.js:6023:      );
+  script.js:6027:      throw new Error(
+  script.js:6028:        "ログインしていません。再ログインしてください"
+  script.js:6029:      );
+  script.js:6030:    }
+  script.js:6031:    
+> script.js:6032:    const response = await fetch(
+> script.js:6033:      `/api/timetable?admin=conflicts&weekOffset=${normalizedWeekOffset}`,
+  script.js:6034:      {
+  script.js:6035:        method: "GET",
+  script.js:6036:        headers: {
+  script.js:6037:          Authorization: `Bearer ${session.access_token}`
+  script.js:6038:        }
+  script.js:6317:
+  script.js:6318:      try {
+  script.js:6319:                const {
+  script.js:6320:                  data: { session },
+  script.js:6321:                  error: sessionError
+> script.js:6322:                } = await window.supabaseClient.auth.getSession();
+  script.js:6323:        
+  script.js:6324:                if (sessionError || !session?.access_token) {
+  script.js:6325:                  throw new Error("科目一覧の取得にはログインが必要です");
+  script.js:6326:                }
+  script.js:6327:        
+> script.js:6328:                const response = await fetch(
+> script.js:6329:                  "/api/timetable?admin=subjects",
+  script.js:6330:                  {
+  script.js:6331:                    method: "GET",
+  script.js:6332:                    headers: {
+  script.js:6333:                      Authorization: `Bearer ${session.access_token}`
+  script.js:6334:                    },
+  script.js:6867:
+  script.js:6868:    memoLabel.appendChild(memoInput);
+  script.js:6869:    memoPanel.appendChild(memoLabel);
+  script.js:6870:
+  script.js:6871:    const memoHelp = document.createElement("p");
+> script.js:6872:    memoHelp.textContent = "500文字以内。追加するとSupabaseに保存されます。";
+  script.js:6873:    memoHelp.style.cssText = "margin:6px 0 10px;color:#64748b;font-size:12px;";
+  script.js:6874:    memoPanel.appendChild(memoHelp);
+  script.js:6875:
+  script.js:6876:    const memoSubmit = document.createElement("button");
+  script.js:6877:    memoSubmit.type = "button";
+  script.js:7775:    .sort((a, b) => String(a.class_id).localeCompare(String(b.class_id), undefined, { numeric: true }));
+  script.js:7776:  const subjectIds = new Set(subjects.map(getCommandSubjectId).filter(Boolean));
+  script.js:7777:  const periodNumbers = (Array.isArray(state.data.periods) && state.data.periods.length
+  script.js:7778:    ? state.data.periods.map(Number)
+  script.js:7779:    : [1, 2, 3, 4, 5, 6, 7]);
+> script.js:7780:  const action = state.view === "deep-admin" ? "updateTimetableBase" : "updateTimetableChange";
+  script.js:7781:  const day = state.view === "deep-admin" ? (state.deepAdminDay || $("#deep-admin-day")?.value || "月") : (state.adminDay || $("#ad
+min-day")?.value || "月");
+  script.js:7782:  const errors = [];
+  script.js:7783:  const plannedByKey = new Map();
+  script.js:7784:
+  script.js:7785:  parsed.commands.forEach(command => {
+  script.js:7809:        const timetable = timetables[grade]?.timetable?.[day]?.[classId] || [];
+  script.js:7810:        const row = timetable.find(item => Number(item.period) === period) || {};
+  script.js:7811:        const pending = getPendingTimetableEdit(action, classId, day, period, grade);
+  script.js:7812:        const originalValue = pending
+  script.js:7813:          ? pending.originalValue
+> script.js:7814:          : String(action === "updateTimetableChange" ? (row.subject_change || "") : (row.subject_base || ""));
+  script.js:7815:        const key = getTimetableEditKey(action, classId, day, period, grade);
+  script.js:7816:        plannedByKey.set(key, {
+  script.js:7817:          key, action, classId, grade,
+  script.js:7818:          classNo: String(classData.class_no || ""),
+  script.js:7819:          course: String(classData.course || ""),
+  script.js:7820:          classLabel: `${grade}${classData.class_no || ""}H${classData.course ? ` ${classData.course}` : ""}`,
+  script.js:7821:          day, period, originalValue, newValue: subjectId,
+> script.js:7822:          ...(action === "updateTimetableChange" ? { subjectChange: subjectId, teacherChange: "" } : { subjectBase: subjectId })
+  script.js:7823:        });
+  script.js:7824:      }
+  script.js:7825:    }
+  script.js:7826:  });
+  script.js:7827:
+
+

@@ -1,0 +1,56 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "package.json",
+      "package-lock.json"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/timetable",
+        "function": {
+          "functionId": "timetableApi",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/timetable-change",
+        "function": {
+          "functionId": "timetableChangeApi",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin-profile",
+        "function": {
+          "functionId": "adminProfileApi",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/notifications",
+        "function": {
+          "functionId": "notificationsApi",
+          "region": "us-central1"
+        }
+      }
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ]
+}

@@ -1,89 +1,425 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/13.5.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/13.5.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/13.5.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>時間割連絡システム</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="icons/favicon.png">
+    <link
+      rel="apple-touch-icon"
+      href="icons/apple-touch-icon.png"
+    >
+    <link
+      rel="manifest"
+      href="manifest.json"
+    >
+    <script src="script.js" defer></script>
+    <!--supabase関連 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="supabase_client.js"></script>
+  
   </head>
   <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
+    <div class="app-shell" data-view="student">
+      <header class="top-bar" aria-label="画面上部">
+          <section class="profile-controls" id="student-profile-controls" aria-label="表示対象">
+          <label class="profile-chip profile-chip--grade">
+            <span>年:</span>
+            <select id="student-grade" name="grade">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="teacher">先生</option>
+            </select>
+          </label>
+
+          <label class="profile-chip profile-chip--class">
+            <span>組:</span>
+            <select id="student-class" name="class">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+            </select>
+          </label>
+
+          <label class="profile-chip profile-chip--course">
+            <span>コース:</span>
+            <select id="student-course" name="course">
+              <option value="none">なし</option>
+              <option value="humanities" selected>文系</option>
+              <option value="science">理系</option>
+              <option value="explore-humanities">探文</option>
+              <option value="explore-science">探理</option>
+              <option value="agriculture">農</option>
+              <option value="welfare">福</option>
+            </select>
+          </label>
+          <label
+            class="profile-chip profile-chip--teacher"
+            id="student-teacher-control"
+            hidden
+          >
+            <span>ID:</span>
+
+            <div class="teacher-picker" id="teacher-picker">
+
+              <!-- 現在の選択内容 -->
+              <button
+                type="button"
+                class="teacher-picker-button"
+                id="teacher-picker-button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span id="teacher-picker-label">
+                  選択してください
+                </span>
+                <span class="teacher-picker-arrow">▼</span>
+              </button>
+
+              <!-- プルダウン本体 -->
+              <div
+                class="teacher-picker-menu"
+                id="teacher-picker-menu"
+                hidden
+              >
+
+                <!-- 検索欄 -->
+                <div class="teacher-picker-search">
+                  <input
+                    type="search"
+                    id="teacher-picker-search"
+                    placeholder="先生を検索..."
+                    autocomplete="off"
+                  >
+                </div>
+
+                <!-- 候補一覧 -->
+                <div
+                  class="teacher-picker-options"
+                  id="teacher-picker-options"
+                  role="listbox"
+                ></div>
+
+              </div>
+
+              <!-- 既存JSとの互換用 -->
+              <select
+                id="student-teacher"
+                name="teacher"
+                hidden
+              >
+                <option value="">選択してください</option>
+              </select>
+
+            </div>
+          </label>
+        </section>
+        
+        <script>alert("このページは現在正式に運用されていません。時間割が更新されていない可能性があります。\nこれまで試運転に付き合っていただきありがとうございました。\nこのページが常設になるよう、精一杯頑張らせていただきます。")</script> 
+        <!--
+        ページが動いていないことの警告アラート
+        -->
+        
+        <nav class="view-actions" aria-label="画面切り替え">
+          <button class="icon-button" type="button" data-view-button="student" aria-label="生徒画面">
+            <span aria-hidden="true">👁</span>
+          </button>
+          <button class="icon-button" type="button" data-view-button="login" aria-label="管理者ログイン">
+            <span aria-hidden="true">✎</span>
+          </button>
+        
+          <button
+            class="icon-button info-icon-button"
+            type="button"
+            id="student-info-button"
+            aria-label="ドキュメントを開く"
+          >
+            <img src="info.jpg" alt="" />
+          </button>
+        
+          <button class="icon-button" type="button" data-view-button="quick-admin" aria-label="浅い管理画面">
+            <span aria-hidden="true">🛠</span>
+          </button>
+        
+          <button class="icon-button" type="button" data-view-button="deep-admin" aria-label="深い管理画面">
+            <span aria-hidden="true">⚙</span>
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="screen screen--student" id="student-screen" data-screen="student" aria-labelledby="student-heading">
+          <h1 class="visually-hidden" id="student-heading">生徒用時間割画面</h1>
+
+          <section class="timetable-panel" aria-labelledby="student-timetable-heading">
+
+            <div class="panel-title">
+              <label class="profile-chip profile-chip--day">
+                <select id="student-day" name="day">
+                  <option value="月">月</option>
+                  <option value="火">火</option>
+                  <option value="水">水</option>
+                  <option value="木">木</option>
+                  <option value="金">金</option>
+                </select>
+              </label>
+
+              <h2 id="student-timetable-heading">時間割</h2>
+            </div>
+
+          <div id="student-day-warning" class="student-day-warning"></div>
+
+          <ol class="period-list">
+            <li>
+              <span class="period-number">1</span>
+              <span class="period-subject" data-period="1"></span>
+            </li>
+            <li>
+              <span class="period-number">2</span>
+              <span class="period-subject" data-period="2"></span>
+            </li>
+            <li>
+              <span class="period-number">3</span>
+              <span class="period-subject" data-period="3"></span>
+            </li>
+            <li>
+              <span class="period-number">4</span>
+              <span class="period-subject" data-period="4"></span>
+            </li>
+            <li>
+              <span class="period-number">5</span>
+              <span class="period-subject" data-period="5"></span>
+            </li>
+            <li>
+              <span class="period-number">6</span>
+              <span class="period-subject" data-period="6"></span>
+            </li>
+            <li>
+              <span class="period-number">7</span>
+              <span class="period-subject" data-period="7"></span>
+            </li>
+          </ol>
+
+        </section>
+
+          <section class="notice-panel" aria-labelledby="student-notice-heading">
+            <div class="panel-title">
+              <span aria-hidden="true">🔔</span>
+              <h2 id="student-notice-heading">お知らせ</h2>
+            </div>
+            <div class="notice-grid" id="student-notices"></div>
+          </section>
+        </section>
+
+        <section class="screen screen--login" id="login-screen" data-screen="login" aria-labelledby="login-heading" hidden>
+          <div class="login-card">
+            <h1 id="login-heading">管理者ログイン</h1>
+            <p>管理者用Googleアカウントでログインしてください。</p>
+            <button type="button" id="google-login-button">Googleでログイン</button>
+            <p id="login-message"></p>
+          </div>
+        </section>
+
+        <section class="screen screen--quick-admin" id="quick-admin-screen" data-screen="quick-admin" aria-labelledby="quick-admin-heading" hidden>
+          <header class="admin-header">
+            <label class="profile-chip profile-chip--grade">
+              <span>学年:</span>
+              <select id="admin-grade" name="admin-grade">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select>
+            </label>
+
+            <label class="profile-chip">
+              <span>曜日:</span>
+              <select id="admin-day" name="admin-day">
+                <option value="月">月</option>
+                <option value="火">火</option>
+                <option value="水">水</option>
+                <option value="木">木</option>
+                <option value="金">金</option>
+              </select>
+            </label>
+            
+            <label class="profile-chip">
+              <span>週:</span>
+              <select id="admin-week" name="admin-week">
+                <option value="0">今週</option>
+                <option value="1" selected>来週</option>
+                <option value="2">再来週</option>
+                <option value="3">再々来週</option>
+              </select>
+            </label>
+            <div class="profile-chip" id="admin-selected-date" aria-live="polite">
+              <span>対象日:</span>
+              <time id="admin-selected-date-value"></time>
+            </div>
+
+            <div class="command-entry" data-command-entry>
+              <label class="command-entry__label" for="quick-command-input">時間割コマンド</label>
+              <textarea id="quick-command-input" class="command-entry__input" data-command-input rows="2" spellcheck="false" placeholder="" aria-label="時間割コマンド入力"></textarea>
+              <button type="button" class="command-expand-button" data-command-expand aria-label="コマンドエディタを展開" title="エディタを展開">↗</button>
+            </div>
+          </header>
+
+          <section class="admin-layout">
+            <section class="matrix-panel" aria-labelledby="quick-admin-heading">
+              <h1 class="visually-hidden" id="quick-admin-heading">浅い管理画面</h1>
+              <div class="timetable-matrix" id="change-matrix" role="grid" aria-label="時間割変更表"></div>
+            </section>
+
+            <aside class="admin-side-panel" aria-labelledby="quick-side-heading">
+              <div class="panel-title">
+                <span aria-hidden="true">🔔</span>
+                <h2 id="quick-side-heading">お知らせ</h2>
+              </div>
+
+              <div class="segmented-control" role="tablist" aria-label="投稿種別">
+                <button type="button" role="tab" aria-selected="true" data-admin-mode="notice">お知らせ</button>
+                <button type="button" role="tab" aria-selected="false" data-admin-mode="history">変更履歴</button>
+              </div>
+
+              <div class="admin-post-list" aria-label="投稿済み一覧">
+              </div>
+
+              <form class="post-form">
+                <label>
+                  <span>タイトル</span>
+                  <input type="text" name="post-title" placeholder="SS科より連絡" />
+                </label>
+                <label>
+                  <span>本文</span>
+                  <textarea name="post-body" rows="5" placeholder="連絡内容を入力"></textarea>
+                </label>
+                <label>
+                <span>掲載開始</span>
+                  <input type="date" name="post-start" />
+                </label>
+
+                <label>
+                <span>掲載終了</span>
+                <input type="date" name="post-end" />
+                </label>
+                <details class="target-settings">
+                  <summary id="target-summary">対象: 2年 / 全組 / 全</summary>
+                  <fieldset>
+                    <legend>対象学年</legend>
+                    <label><input type="checkbox" name="target-grade" value="1" />1年</label>
+                    <label><input type="checkbox" name="target-grade" value="2" checked />2年</label>
+                    <label><input type="checkbox" name="target-grade" value="3" />3年</label>
+                  </fieldset>
+                  <fieldset>
+                    <legend>対象組</legend>
+                    <label><input type="checkbox" name="target-class" value="all" checked />全組</label>
+                    <label><input type="checkbox" name="target-class" value="1" />1組</label>
+                    <label><input type="checkbox" name="target-class" value="2" />2組</label>
+                    <label><input type="checkbox" name="target-class" value="3" />3組</label>
+                    <label><input type="checkbox" name="target-class" value="4" />4組</label>
+                    <label><input type="checkbox" name="target-class" value="5" />5組</label>
+                    <label><input type="checkbox" name="target-class" value="6" />6組</label>
+                    <label><input type="checkbox" name="target-class" value="7" />7組</label>
+                  </fieldset>
+                  <fieldset>
+                    <legend>対象文理</legend>
+                    <label><input type="checkbox" name="target-course" value="all" checked />全</label>
+                    <label><input type="checkbox" name="target-course" value="none" />なし</label>
+                    <label><input type="checkbox" name="target-course" value="humanities" />文系</label>
+                    <label><input type="checkbox" name="target-course" value="science" />理系</label>
+                    <label><input type="checkbox" name="target-course" value="explore-humanities" />探文</label>
+                    <label><input type="checkbox" name="target-course" value="explore-science" />探理</label>
+                  </fieldset>
+                </details>
+                <button type="submit">投稿する</button>
+              </form>
+            </aside>
+          </section>
+        </section>
+
+        <section class="screen screen--deep-admin" id="deep-admin-screen" data-screen="deep-admin" aria-labelledby="deep-admin-heading" hidden>
+          <header class="deep-admin-header">
+            <label class="profile-chip profile-chip--grade">
+              <span>学年:</span>
+              <select id="deep-admin-grade" name="deep-admin-grade">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+              <option value="3">3</option>
+              </select>
+            </label>
+
+            <label class="profile-chip profile-chip--day">
+              <span>曜日:</span>
+              <select id="deep-admin-day" name="deep-admin-day">
+                <option value="月" selected>月</option>
+                <option value="火">火</option>
+                <option value="水">水</option>
+                <option value="木">木</option>
+                <option value="金">金</option>
+              </select>
+            </label>
+
+            <div class="command-entry" data-command-entry>
+              <label class="command-entry__label" for="deep-command-input">時間割コマンド</label>
+              <textarea id="deep-command-input" class="command-entry__input" data-command-input rows="2" spellcheck="false" placeholder="例: 21tb 1 to 4 = jSP101" aria-label="時間割コマンド入力"></textarea>
+              <button type="button" class="command-expand-button" data-command-expand aria-label="コマンドエディタを展開" title="エディタを展開">↗</button>
+            </div>
+          </header>
+
+          <section class="admin-layout">
+            <section class="matrix-panel" aria-label="基本時間割編集">
+              <div
+                class="timetable-matrix timetable-matrix--base"
+                id="base-matrix"
+                role="grid"
+                aria-label="基本時間割"
+              ></div>
+            </section>
+
+            <aside class="admin-side-panel" aria-labelledby="admin-profile-list-heading">
+              <div class="panel-title">
+                <span aria-hidden="true">👤</span>
+                <h2 id="admin-profile-list-heading">管理者</h2>
+              </div>
+
+              <button type="button" id="add-admin-profile">
+                管理者を追加する
+              </button>
+
+              <ul class="admin-profile-list" id="admin-profile-list"></ul>
+            </aside>
+          </section>
+        </section>
+      </main>
     </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
+    <div class="command-editor-modal" id="command-editor-modal" hidden aria-hidden="true">
+      <div class="command-editor-modal__backdrop" data-command-close></div>
+      <section class="command-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="command-editor-title">
+        <header class="command-editor-dialog__header">
+          <div>
+            <h2 id="command-editor-title">時間割コマンドエディタ</h2>
+            <p>複数の命令を入力できます。入力内容は閉じても保持されます。</p>
+          </div>
+          <button type="button" class="command-editor-close" data-command-close aria-label="エディタを閉じる">×</button>
+        </header>
+        <label class="visually-hidden" for="command-editor-textarea">時間割コマンドを複数行で入力</label>
+        <textarea id="command-editor-textarea" class="command-editor-textarea" spellcheck="false" placeholder="" aria-describedby="command-editor-help"></textarea>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
-        }
-      });
-    </script>
+        <p id="command-editor-help" class="command-editor-help">現段階では入力欄とモーダルのUIのみです。コマンドの検証・プレビュー・反映機能は次の実装段階で追加します。</p>
+        <div id="command-editor-status" class="command-editor-status" role="status" aria-live="polite">例：21tb 1 to 4 = jSP101</div>
+        <section id="command-editor-preview" class="command-editor-preview" hidden aria-live="polite"></section>
+        <footer class="command-editor-dialog__footer">
+          <button type="button" class="command-editor-secondary" id="command-validate-button">入力を検証</button>
+          <button type="button" class="command-editor-secondary" id="command-preview-button">変更をプレビュー</button>
+          <button type="button" class="command-editor-primary" id="command-apply-button" disabled>変更を反映</button>
+          <button type="button" class="command-editor-secondary" data-command-close>閉じる</button>
+        </footer>
+      </section>
+    </div>
   </body>
 </html>
